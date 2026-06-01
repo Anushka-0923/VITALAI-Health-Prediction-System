@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <title>Health Prediction App</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar navbar-dark bg-dark shadow">
+    <div class="container-fluid">
+
+        <a class="navbar-brand fw-bold" href="/">
+            🏥 Health Prediction App
+        </a>
+
+        <div>
+            <a href="/" class="btn btn-outline-light me-2">
+                Home
+            </a>
+
+            <a href="/patients" class="btn btn-light">
+                Patients
+            </a>
+        </div>
+
+    </div>
+</nav>
+<div class="container mt-5">
+
+    <h1 class="text-center mb-4">
+        Patient Health Prediction System
+    </h1>
+
+    <div class="card p-4">
+         <div id="warningMessage" class="alert alert-danger text-center" style="display:none;">
+        ⚠️ Invalid DOB or missing details.
+        </div>
+
+
+        <form id="patientForm" method="POST" action="/add">
+
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" name="fullname" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" class="form-control" name="dob" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" name="email" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Glucose</label>
+                <input type="number" class="form-control" name="glucose" step="0.1" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Haemoglobin</label>
+                <input type="number" class="form-control" name="haemoglobin" step="0.1" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Cholesterol</label>
+                <input type="number" class="form-control" name="cholesterol"  required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save Patient
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static',
+filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

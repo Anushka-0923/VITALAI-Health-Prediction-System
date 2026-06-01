@@ -1,0 +1,116 @@
+body {
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+}
+
+.navbar {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.container {
+    max-width: 1200px;
+}
+
+.card {
+    border: none;
+    border-radius: 25px;
+    padding: 20px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    transition: 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+h1 {
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 1px;
+}
+
+.btn {
+    border-radius: 12px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.table {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.table thead {
+    background: #4e73df;
+    color: white;
+}
+
+.table th {
+    text-align: center;
+    vertical-align: middle;
+    padding: 15px;
+}
+
+.table td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 15px;
+}
+
+.table tbody tr {
+    transition: 0.3s ease;
+}
+
+.table tbody tr:hover {
+    background: rgba(78,115,223,0.08);
+}
+
+.badge {
+    font-size: 0.85rem;
+    padding: 8px 14px;
+    border-radius: 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.table-responsive {
+    border-radius: 20px;
+    overflow-x: auto;
+}
+
+.btn-warning {
+    background: linear-gradient(to right, #f6d365, #fda085);
+    border: none;
+    color: black;
+}
+
+.btn-danger {
+    background: linear-gradient(to right, #ff758c, #ff4d6d);
+    border: none;
+}
+
+.btn-warning:hover,
+.btn-danger:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+footer {
+    font-size: 14px;
+    opacity: 0.9;
+}
+.badge {
+    white-space: normal !important;
+    max-width: 300px;
+    display: inline-block;
+    text-align: center;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
