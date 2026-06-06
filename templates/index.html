@@ -40,6 +40,13 @@
         ⚠️ Invalid DOB or missing details.
         </div>
 
+        {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+        {% endif %}
+
+
 
         <form id="patientForm" method="POST" action="/add">
 
@@ -55,7 +62,7 @@
 
             <div class="mb-3">
                 <label class="form-label">Email Address</label>
-                <input type="email" class="form-control" name="email" required>
+                <input type="email" class="form-control" name="email" required oninvalid="this.setCustomValidity('Please enter a valid email address')" oninput="this.setCustomValidity('')">
             </div>
 
             <div class="mb-3">

@@ -33,6 +33,13 @@ def add_patient():
     fullname = request.form['fullname']
     dob = request.form['dob']
     email = request.form['email']
+    import re
+
+    if not re.match(r'^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$', email):
+        return render_template(
+            "index.html",
+            error="Please enter a valid email address."
+    )
     glucose = request.form['glucose']
     haemoglobin = request.form['haemoglobin']
     cholesterol = request.form['cholesterol']
@@ -93,6 +100,22 @@ def add_patient():
 
     conn = sqlite3.connect("patients.db")
     cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT * FROM patients WHERE email = ?",
+        (email,)
+    )
+
+    existing_patient = cursor.fetchone()
+
+    if existing_patient:
+        conn.close()
+        return """
+        <script>
+            alert('Patient already exists!');
+            window.location.href='/form';
+        </script>
+        """
 
     cursor.execute("""
     INSERT INTO patients
